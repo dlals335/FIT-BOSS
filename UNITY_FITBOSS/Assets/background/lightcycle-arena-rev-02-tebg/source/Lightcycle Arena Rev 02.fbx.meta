@@ -1,0 +1,369 @@
+fileFormatVersion: 2
+guid: a63bcdd6e2614a948b4904a69c79d564
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Arena Flood Lights
+    second: {fileID: 2100000, guid: ddb84141ee604a042af81a4e066bf8a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Arena Floor
+    second: {fileID: 2100000, guid: 92e60a131dbf8af47a8f73236847ea28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Arena Wall
+    second: {fileID: 2100000, guid: 5c34ec6aa85d3e64cb5243b82f2f2be5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Arena Wall Barrier
+    second: {fileID: 2100000, guid: b2d66eb7f614a8049a42a7ff53729ebe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: City Floor
+    second: {fileID: 2100000, guid: fa3a2244695284749b3bd7c326fa4974, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Crowd Stands
+    second: {fileID: 2100000, guid: a5f2527b33f945f4083d6307190d2e0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Crowd Stands Reflection
+    second: {fileID: 2100000, guid: cd9db1c8420bf48419d4bbe3401fee12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Entrance Facade
+    second: {fileID: 2100000, guid: cc6cedec9532a184498c2cc14f3f3737, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow Blue
+    second: {fileID: 2100000, guid: 5f6fcc8079dad474eb3713c8d4787cfd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow Cyan
+    second: {fileID: 2100000, guid: d67f4b913f6da404ebb49d4c3da41386, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glow White
+    second: {fileID: 2100000, guid: 0b6f957bc0305f643b50f5ea95ad0c87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Inner City Towers
+    second: {fileID: 2100000, guid: 1703b454697b9114eb909ed61e499d06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Large Buildings 1
+    second: {fileID: 2100000, guid: f866759103c9f1542b9a617380614f16, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Large Buildings 2
+    second: {fileID: 2100000, guid: 999279ac6c8ea254c81cdf7389f94a46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NewArrow
+    second: {fileID: 2100000, guid: 561baf2cc70d5cb4da9964219a4187a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Outer City Facade
+    second: {fileID: 2100000, guid: 3a7ce992628823a4d8da9d3c355c8e99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ramp
+    second: {fileID: 2100000, guid: e9949ec1ccb03a8408b243080a530ce0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ramp Arrows
+    second: {fileID: 2100000, guid: 60f59af0f23076c45910ec7a689a0787, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ramp Border
+    second: {fileID: 2100000, guid: 88784ab9235d79c4ca4c9f4c2d980773, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ramp Center
+    second: {fileID: 2100000, guid: d57940c303af3f44bafd74260d344344, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ramp Edges
+    second: {fileID: 2100000, guid: 76fc0bd16b2ac164c9847eb73cfbc5d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rings
+    second: {fileID: 2100000, guid: d310873d8d22ee446875083a9cbc152a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sky
+    second: {fileID: 2100000, guid: 8cf28cb7625a39b40b22013d2f5b25a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Small Buildings 1
+    second: {fileID: 2100000, guid: cfc00edc979c374448608f86b453d625, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Small Buildings 2
+    second: {fileID: 2100000, guid: 586b1cda701b55d4b9cde9e9d26f4777, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Spawn Rings
+    second: {fileID: 2100000, guid: 52c704c0500e8fe46a048bc750b03f78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Windows
+    second: {fileID: 2100000, guid: ca18f365d8a2e7a4783d4fec3090f85a, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Base_Blue_Lit_CLR
+    second: {fileID: 2800000, guid: d61c8c4e155ef754ba6fdbf9fea56fec, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Base_Blue_wEdge_CLR
+    second: {fileID: 2800000, guid: 9e38a24134ac66749a47c8b32f7860bd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BlueRamp_CLR
+    second: {fileID: 2800000, guid: 9f182f14ac4986949a8227f3998dc9c6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Cowd_StandsLightingMap_LIT
+    second: {fileID: 2800000, guid: 0b2c03402e8fd044c8049bb4e0eacdcb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: CrowdStand_Lights_CLR
+    second: {fileID: 2800000, guid: 59903d0bf599931499f9ed87e29cdf36, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Glow_Blue_Light_w_Alpha_CLR
+    second: {fileID: 2800000, guid: 60906333fe3cacd40871e32ac27e4c66, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: GroundGlass_Tile_DrkBlue2_CLR
+    second: {fileID: 2800000, guid: 966917cb2b087a242a94c4142f4e660e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Matte_Bckgrnd_Towers_CLR_upscayl_4x_realesrgan-x4plus
+    second: {fileID: 2800000, guid: 91980c5d5f4e4c44089999c58b77b001, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Matte_Bckgrnd_crop_Night_CLR_upscayl_4x_ultrasharp
+    second: {fileID: 2800000, guid: ba3f5eff7be8fb44d9231017d29b0a15, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Pattern_03_CLR
+    second: {fileID: 2800000, guid: b8ea25a58c74c9d488b3001fb682a515, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: REV_Gradient_01_CLR
+    second: {fileID: 2800000, guid: 680edbd1be66ed84fb4d0f0f8dd5a346, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: REV_LG_B_lit
+    second: {fileID: 2800000, guid: 7b1385f93dfabc648a90a29a387aebd9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: REV_Ramp_MED_CLR
+    second: {fileID: 2800000, guid: 70ad4201e95318c49ad8e8065ac95cf5, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: REV_Symbol_Up_02_CLR
+    second: {fileID: 2800000, guid: 6cb8bac6f7d59604aaa552b2e715ae52, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: crowd_boxes_LIT
+    second: {fileID: 2800000, guid: 7fc5e4e7f10988c40b772fdba13b4855, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: newarrow_clr
+    second: {fileID: 2800000, guid: 7590771a34b98af428b33b39c07818fd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: newwindows_clr
+    second: {fileID: 2800000, guid: 78694e6a4fdb23e49a3bcadf59a46d02, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ring_sm2_clr
+    second: {fileID: 2800000, guid: ea5cc14886a149c43806fd5f778c99c1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: t_buildings_lrg1_lit
+    second: {fileID: 2800000, guid: 131b6367c1747be4482eb47a142d9275, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: t_buildings_lrg2_lit
+    second: {fileID: 2800000, guid: a285c1d10715e5e4b8b5506a4a72f3c8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: t_buildings_sml1_lit
+    second: {fileID: 2800000, guid: 70b792c354d4b5b4f90ca00629fc0b67, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: t_buildings_sml2_lit
+    second: {fileID: 2800000, guid: 4a59939e92d29b84a92b1e6ce8c8c09d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: t_tunnel_buildings_lit
+    second: {fileID: 2800000, guid: d9082862e380b4e4db6452678c706a0b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: t_walls_lit
+    second: {fileID: 2800000, guid: 5ff681c83971e994e9068cc323641512, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: white_test_clr
+    second: {fileID: 2800000, guid: 03617c78490a6c943b886bbe5ee8c73e, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

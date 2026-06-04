@@ -1,0 +1,11 @@
+{
+  "subject": "S13",
+  "session": "001",
+  "weight": "2kg",
+  "camera": "RealSense D415",
+  "coordinate_system": "3D_meters",
+  "depth_scale": 0.0010000000474974513,
+  "total_joint_frames": 1526,
+  "total_emg_samples": 5128,
+  "recorded_at": "2026-01-30T16:59:01.306122"
+}

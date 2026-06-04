@@ -1,0 +1,72 @@
+{
+  "exercise": "side_lunge",
+  "display_name": "사이드 런지",
+  "side": "Both",
+
+  "calorie": {
+    "met": 4.0,
+    "seconds_per_rep": 4.0
+  },
+
+  "slots": [
+    {
+      "slot": 1,
+      "weight": 0.35,
+      "error_key": "forward_lean",
+      "label": "상체 기울임",
+      "description": "상체가 과도하게 앞으로 기울어집니다. 가슴을 들고 시선을 정면에 두세요.",
+      "threshold": 0.75,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": ["BOTTOM", "MID"]
+    },
+    {
+      "slot": 2,
+      "weight": 0.25,
+      "error_key": "knee_over_toe",
+      "label": "무릎 돌출",
+      "description": "무릎이 발끝을 넘어갑니다. 엉덩이를 뒤로 빼며 앉으세요.",
+      "threshold": 0.10,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": ["BOTTOM", "MID"]
+    },
+    {
+      "slot": 3,
+      "weight": 0.20,
+      "error_key": "pelvis_level",
+      "label": "골반 불균형",
+      "description": "골반이 기울어져 있습니다. 코어를 이용해 골반을 수평으로 유지하세요.",
+      "threshold": 0.20,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": null
+    },
+    {
+      "slot": 4,
+      "weight": 0.12,
+      "error_key": "opposite_knee_bend",
+      "label": "반대쪽 다리 구부림",
+      "description": "반대쪽 다리가 구부러졌습니다. 반대쪽 다리를 곧게 펴세요.",
+      "threshold": 145.0,
+      "direction": "below",
+      "max_severity": 1.0,
+      "phase_filter": ["BOTTOM"]
+    },
+    {
+      "slot": 5,
+      "weight": 0.08,
+      "error_key": "rom",
+      "label": "가동범위 부족",
+      "description": "런지 깊이가 부족합니다. 무릎을 좀 더 구부려 90도에 가깝게 하세요.",
+      "threshold": null,
+      "direction": null,
+      "max_severity": 1.0,
+      "phase_filter": null,
+      "rom_config": {
+        "flex_bad": 120.0,
+        "ext_bad": 145.0
+      }
+    }
+  ]
+}

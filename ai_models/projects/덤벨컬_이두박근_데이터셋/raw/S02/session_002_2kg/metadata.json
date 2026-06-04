@@ -1,0 +1,15 @@
+{
+  "subject": "S02",
+  "session": "002",
+  "weight": "2kg",
+  "video_fps": 30,
+  "emg_sample_rate": 100,
+  "emg_patches": 3,
+  "emg_method": "RMS_3patch",
+  "total_joint_frames": 1328,
+  "total_emg_samples": 2692,
+  "duration_ms": 53945,
+  "base_time": 1769744212241,
+  "recorded_at": "2026-01-30T12:37:55.054393",
+  "sync_method": "pc_system_time"
+}

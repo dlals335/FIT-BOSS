@@ -1,0 +1,79 @@
+{
+  "exercise": "squat",
+  "display_name": "스쿼트",
+  "side": "Both",
+
+  "calorie": {
+    "met": 5.0,
+    "seconds_per_rep": 3.5
+  },
+
+  "slots": [
+    {
+      "slot": 1,
+      "weight": 0.20,
+      "error_key": "forward_lean",
+      "label": "상체 과도하게 숙임",
+      "description": "과도하게 상체를 앞으로 숙이지 않도록 주의해주세요.",
+      "threshold": 0.55,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": ["DOWN", "BOTTOM", "UP"]
+    },
+    {
+      "slot": 2,
+      "weight": 0.20,
+      "error_key": "back_angle",
+      "label": "허리 꺾임",
+      "description": "허리가 꺾이지 않도록 가슴을 펴고, 코어에 힘을 주세요.",
+      "threshold": 160.0,
+      "direction": "below",
+      "max_severity": 1.0,
+      "phase_filter": ["DOWN", "BOTTOM", "UP"]
+    },
+    {
+      "slot": 3,
+      "weight": 0.15,
+      "error_key": "back_angle",
+      "label": "허리 과신전",
+      "description": "허리를 세운다고 과도하게 꺾지 마세요.",
+      "threshold": 195.0,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": ["DOWN", "BOTTOM", "UP"]
+    },
+    {
+      "slot": 4,
+      "weight": 0.15,
+      "error_key": "hip_back_ratio",
+      "label": "엉덩이 과도하게 뒤로",
+      "description": "엉덩이를 너무 뒤로 빼지 말아 주세요.",
+      "threshold": 0.35,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": ["DOWN", "BOTTOM", "UP"]
+    },
+    {
+      "slot": 5,
+      "weight": 0.15,
+      "error_key": "heel_lift_right",
+      "label": "발 들림",
+      "description": "발이 지면에서 떨어지지 않도록 해주세요.",
+      "threshold": 0.025,
+      "direction": "above",
+      "max_severity": 1.0,
+      "phase_filter": ["DOWN", "BOTTOM", "UP"]
+    },
+    {
+      "slot": 6,
+      "weight": 0.15,
+      "error_key": "knee_valgus",
+      "label": "무릎 안쪽 모임",
+      "description": "일어날 때 무릎이 안으로 모이지 않도록 해주세요.",
+      "threshold": 0.85,
+      "direction": "below",
+      "max_severity": 1.0,
+      "phase_filter": ["UP", "BOTTOM"]
+    }
+  ]
+}

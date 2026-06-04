@@ -1,0 +1,121 @@
+# ======================
+# Python
+# ======================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# ======================
+# IDE / Editor
+# ======================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.spyderproject
+.spyproject
+
+# ======================
+# Large Files / Datasets
+# ======================
+# 데이터셋 (53GB+)
+MIADataset.tar
+MIADatasetOfficial/
+
+# 데이터셋 메타데이터/결과 JSON
+*데이터셋*/raw/**/*.json
+*데이터셋*/**/metadata.json
+eval_results*.json
+
+# 모델 체크포인트
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.pth.tar
+*.weights
+*.npz
+pretrained-checkpoints/
+checkpoints/
+
+# SMPL 모델 데이터
+musclesinaction/vibe_data/
+
+# 테스트/샘플 파일
+backplain.png
+*.mp4
+*.avi
+*.mov
+
+# 압축 파일
+*.zip
+*.tar.gz
+*.rar
+
+# ======================
+# Logs / Outputs
+# ======================
+logs/
+*.log
+wandb/
+
+# 결과 파일
+*.npy
+*.h5
+*.hdf5
+results/
+
+# ======================
+# Windows / WSL
+# ======================
+# Zone.Identifier 파일 (Windows 다운로드 메타데이터)
+*:Zone.Identifier
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ======================
+# Jupyter Notebook
+# ======================
+.ipynb_checkpoints/
+*.ipynb
+
+# ======================
+# Misc
+# ======================
+.DS_Store
+*.bak
+*.tmp
+*.temp
+
+# Claude Code
+.claude/
+
+# 예시: data 폴더와 모든 .txt 학습 파일 제외
+musclesinaction/data/
+*.txt
+*.npy

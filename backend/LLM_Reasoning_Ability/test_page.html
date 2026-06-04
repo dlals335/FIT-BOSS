@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIT-BOSS LLM 추론 테스트</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 30px; color: #00d9ff; }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .card h2 { color: #00d9ff; margin-bottom: 15px; font-size: 1.2rem; }
+
+        .btn {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b6b, #ffa502);
+        }
+
+        .result {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .status.success { background: #00ff88; color: #1a1a2e; }
+        .status.error { background: #ff6b6b; color: #fff; }
+        .status.loading { background: #ffa502; color: #1a1a2e; }
+
+        .muscle-bar {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .muscle-bar .name { width: 120px; font-size: 0.85rem; }
+        .muscle-bar .bar {
+            flex: 1;
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .muscle-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            transition: width 0.5s;
+        }
+        .muscle-bar .value { width: 50px; text-align: right; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FIT-BOSS LLM 추론 테스트</h1>
+
+        <div class="grid">
+            <!-- 더미 데이터 생성 -->
+            <div class="card">
+                <h2>1. 더미 데이터 생성</h2>
+                <div class="input-group">
+                    <label>User ID</label>
+                    <input type="number" id="userId" value="1">
+                </div>
+                <button class="btn" onclick="createDummyData()">더미 데이터 생성</button>
+                <div id="dummyResult" class="result" style="display:none;"></div>
+            </div>
+
+            <!-- 근활성도 저장 -->
+            <div class="card">
+                <h2>2. 근활성도 저장</h2>
+                <div class="input-group">
+                    <label>운동 종목</label>
+                    <select id="sportType">
+                        <option value="1" data-muscle="hamstring">스쿼트 (햄스트링)</option>
+                        <option value="2" data-muscle="quadriceps">사이드런지 (대퇴사두근)</option>
+                        <option value="3" data-muscle="bicep">덤벨컬 (이두박근)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>EMG 값 (0-100)</label>
+                    <input type="number" id="emgValue" value="45" min="0" max="100">
+                </div>
+                <button class="btn" onclick="saveMuscleActivity()">저장</button>
+                <div id="saveResult" class="result" style="display:none;"></div>
+            </div>
+
+            <!-- 근활성도 조회 -->
+            <div class="card">
+                <h2>3. 근활성도 통계</h2>
+                <button class="btn" onclick="getMuscleStats()">통계 조회</button>
+                <div id="statsResult" class="result" style="display:none;"></div>
+                <div id="muscleChart" style="margin-top:15px;"></div>
+            </div>
+
+            <!-- 운동 분석 -->
+            <div class="card">
+                <h2>4. 운동 분석 (LLM)</h2>
+                <div class="input-group">
+                    <label>분석 기간 (일)</label>
+                    <input type="number" id="analysisDays" value="7">
+                </div>
+                <button class="btn btn-secondary" onclick="analyzeWorkout()">AI 분석 요청</button>
+                <div id="analysisStatus" class="status" style="display:none;"></div>
+                <div id="analysisResult" class="result" style="display:none;"></div>
+            </div>
+
+            <!-- 루틴 추천 -->
+            <div class="card">
+                <h2>5. 루틴 추천 (LLM)</h2>
+                <div class="input-group">
+                    <label>운동 목표</label>
+                    <input type="text" id="workoutGoal" placeholder="예: 하체 강화">
+                </div>
+                <button class="btn btn-secondary" onclick="getRecommendation()">AI 추천 요청</button>
+                <div id="recommendStatus" class="status" style="display:none;"></div>
+                <div id="recommendResult" class="result" style="display:none;"></div>
+            </div>
+
+            <!-- 빠른 추천 -->
+            <div class="card">
+                <h2>6. 빠른 추천 (규칙 기반)</h2>
+                <button class="btn" onclick="getQuickRecommendation()">빠른 추천</button>
+                <div id="quickResult" class="result" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/v1/llm';
+
+        function getUserId() {
+            return document.getElementById('userId').value || 1;
+        }
+
+        function showResult(elementId, data, isError = false) {
+            const el = document.getElementById(elementId);
+            el.style.display = 'block';
+            el.style.borderLeft = isError ? '3px solid #ff6b6b' : '3px solid #00ff88';
+            el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        }
+
+        function showStatus(elementId, text, type) {
+            const el = document.getElementById(elementId);
+            el.style.display = 'inline-block';
+            el.className = `status ${type}`;
+            el.textContent = text;
+        }
+
+        // 더미 데이터 생성
+        async function createDummyData() {
+            const userId = getUserId();
+            showResult('dummyResult', '더미 데이터 생성 중...');
+
+            try {
+                // 1. 먼저 사용자 + 운동종목 + 근활성도 데이터 한번에 생성
+                const res = await fetch(`${API_BASE}/test/dummy-data/${userId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showResult('dummyResult', data);
+                } else {
+                    showResult('dummyResult', `에러: ${JSON.stringify(data)}`, true);
+                }
+            } catch (e) {
+                showResult('dummyResult', `에러: ${e.message}`, true);
+            }
+        }
+
+        // 근활성도 저장
+        async function saveMuscleActivity() {
+            const userId = getUserId();
+            const sportSelect = document.getElementById('sportType');
+            const sportsId = sportSelect.value;
+            const emgValue = parseInt(document.getElementById('emgValue').value);
+
+            try {
+                const res = await fetch(`${API_BASE}/exercise/muscle-activity`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: parseInt(userId),
+                        sports_id: parseInt(sportsId),
+                        muscle_activity: emgValue
+                    })
+                });
+                const data = await res.json();
+                showResult('saveResult', data, !res.ok);
+            } catch (e) {
+                showResult('saveResult', `에러: ${e.message}`, true);
+            }
+        }
+
+        // 근활성도 통계
+        async function getMuscleStats() {
+            const userId = getUserId();
+            try {
+                const res = await fetch(`${API_BASE}/exercise/muscle-stats/${userId}?days=7`);
+                const data = await res.json();
+                showResult('statsResult', data, !res.ok);
+
+                // 차트 그리기
+                if (data.stats) {
+                    renderMuscleChart(data.stats);
+                }
+            } catch (e) {
+                showResult('statsResult', `에러: ${e.message}`, true);
+            }
+        }
+
+        function renderMuscleChart(stats) {
+            const container = document.getElementById('muscleChart');
+            let html = '';
+            for (const [sport, data] of Object.entries(stats)) {
+                const width = Math.min(data.avg_activity || 0, 100);
+                html += `
+                    <div class="muscle-bar">
+                        <span class="name">${sport}</span>
+                        <div class="bar"><div class="fill" style="width:${width}%"></div></div>
+                        <span class="value">${width.toFixed(1)} (${data.count}회)</span>
+                    </div>
+                `;
+            }
+            container.innerHTML = html || '<p style="color:#888;">데이터 없음</p>';
+        }
+
+        // 운동 분석 (LLM)
+        async function analyzeWorkout() {
+            const userId = getUserId();
+            const days = document.getElementById('analysisDays').value || 7;
+
+            showStatus('analysisStatus', 'AI 분석 중...', 'loading');
+            document.getElementById('analysisResult').style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE}/analysis/workout/${userId}?days=${days}`);
+                const data = await res.json();
+
+                if (res.ok) {
+                    showStatus('analysisStatus', '분석 완료', 'success');
+                } else {
+                    showStatus('analysisStatus', '분석 실패', 'error');
+                }
+                showResult('analysisResult', data, !res.ok);
+            } catch (e) {
+                showStatus('analysisStatus', '에러 발생', 'error');
+                showResult('analysisResult', `에러: ${e.message}`, true);
+            }
+        }
+
+        // 루틴 추천 (LLM)
+        async function getRecommendation() {
+            const userId = getUserId();
+            const goal = document.getElementById('workoutGoal').value;
+
+            showStatus('recommendStatus', 'AI 추천 생성 중...', 'loading');
+            document.getElementById('recommendResult').style.display = 'none';
+
+            try {
+                const url = goal
+                    ? `${API_BASE}/recommendation/routine/${userId}?goal=${encodeURIComponent(goal)}`
+                    : `${API_BASE}/recommendation/routine/${userId}`;
+                const res = await fetch(url);
+                const data = await res.json();
+
+                if (res.ok) {
+                    showStatus('recommendStatus', '추천 완료', 'success');
+                } else {
+                    showStatus('recommendStatus', '추천 실패', 'error');
+                }
+                showResult('recommendResult', data, !res.ok);
+            } catch (e) {
+                showStatus('recommendStatus', '에러 발생', 'error');
+                showResult('recommendResult', `에러: ${e.message}`, true);
+            }
+        }
+
+        // 빠른 추천
+        async function getQuickRecommendation() {
+            const userId = getUserId();
+            try {
+                const res = await fetch(`${API_BASE}/recommendation/quick/${userId}`);
+                const data = await res.json();
+                showResult('quickResult', data, !res.ok);
+            } catch (e) {
+                showResult('quickResult', `에러: ${e.message}`, true);
+            }
+        }
+    </script>
+</body>
+</html>

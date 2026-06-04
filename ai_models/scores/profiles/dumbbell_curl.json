@@ -1,0 +1,68 @@
+{
+    "exercise": "dumbbell_curl",
+    "display_name": "덤벨 컬",
+    "side": "Right",
+
+    "calorie": {
+        "met": 3.5,
+        "seconds_per_rep": 3.0
+    },
+
+    "slots": [
+        {
+            "slot": 1,
+            "weight": 0.35,
+            "error_key": "spine_tilt",
+            "label": "상체 반동",
+            "description": "상체가 뒤로 젖혀지며 반동을 사용합니다.",
+            "threshold": 0.20,
+            "direction": "above",
+            "max_severity": 1.0,
+            "phase_filter": ["CURL"]
+        },
+        {
+            "slot": 2,
+            "weight": 0.25,
+            "error_key": "elbow_drift",
+            "label": "팔꿈치 흔들림",
+            "description": "팔꿈치가 고정되지 않고 앞뒤로 움직입니다.",
+            "threshold": 10.0,
+            "direction": "above",
+            "max_severity": 1.0,
+            "phase_filter": ["CURL", "MID"]
+        },
+        {
+            "slot": 3,
+            "weight": 0.20,
+            "error_key": "shoulder_hike",
+            "label": "어깨 으쓱",
+            "description": "무게를 들 때 어깨가 올라갑니다.",
+            "threshold": 3.0,
+            "direction": "above",
+            "max_severity": 1.0,
+            "phase_filter": ["CURL"]
+        },
+        {
+            "slot": 4,
+            "weight": 0.12,
+            "error_key": "wrist_angle",
+            "label": "손목 꺾임",
+            "description": "손목이 중립을 벗어나 꺾여 있습니다.",
+            "threshold": 155.0,
+            "direction": "below",
+            "max_severity": 1.0,
+            "phase_filter": null
+        },
+        {
+            "slot": 5,
+            "weight": 0.08,
+            "error_key": "rom",
+            "label": "가동범위 부족",
+            "description": "팔을 끝까지 접거나 펴지 않습니다.",
+            "threshold": null,
+            "direction": null,
+            "max_severity": 1.0,
+            "phase_filter": null
+        }
+    ]
+}
